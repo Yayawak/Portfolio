@@ -21,17 +21,20 @@ function img(p, file) {
 
 function projectLinks(p, withCase) {
   const out = [];
-  if (withCase) out.push(`<a href="project.html?id=${encodeURIComponent(p.slug)}">Case study</a>`);
-  if (p.demo) out.push(`<a href="${esc(p.demo)}">Live demo</a>`);
-  if (p.github) out.push(`<a href="${esc(p.github)}">Source</a>`);
+  if (withCase) out.push(`<a href="project.html?id=${encodeURIComponent(p.slug)}">case study →</a>`);
+  if (p.demo) out.push(`<a href="${esc(p.demo)}">live demo ↗</a>`);
+  if (p.github) out.push(`<a href="${esc(p.github)}">source ↗</a>`);
   return out.join('');
 }
 
 function renderSite(s) {
   if (!s || !$('intro-h')) return;
   $('intro-h').textContent = s.headline || '';
+  if ($('intro-hello')) $('intro-hello').textContent = s.headline || '';
   $('intro-lead').textContent = s.lead || '';
-  $('facts').innerHTML = (s.facts || []).map((f) => `<li>${esc(f)}</li>`).join('');
+  $('facts').innerHTML = (s.facts || []).map((f) => `<p class="fact">${esc(f)}</p>`).join('');
+  if ($('side-exp')) $('side-exp').innerHTML = (s.experience || []).map((e) =>
+    `<li><span>${esc(e.title)}</span><em>[${esc(e.when)}]</em></li>`).join('');
   $('exp-rows').innerHTML = (s.experience || []).map((e) =>
     `<div><dt>${esc(e.when)}</dt><dd><strong>${esc(e.title)}</strong>${e.detail ? `<br />${esc(e.detail)}` : ''}</dd></div>`).join('');
   $('contact-note').textContent = s.contact_note || '';
@@ -58,6 +61,9 @@ function renderTools(groups) {
 }
 
 function renderList(projects) {
+  const side = $('side-work');
+  if (side) side.innerHTML = projects.slice(0, 6).map((p) =>
+    `<li><a href="project.html?id=${encodeURIComponent(p.slug)}">${esc(p.title.split(' — ')[0])}</a><em>[${esc((p.tags || [])[0] || p.year)}]</em></li>`).join('');
   const list = $('work-list');
   if (!list) return;
   list.innerHTML = projects.map((p) => {
@@ -67,11 +73,13 @@ function renderList(projects) {
       <a class="shot${has(p.images) ? '' : ' empty'}" href="${url}" tabindex="-1" aria-hidden="true">${has(p.images)
         ? `<img src="${img(p, p.images[0])}" alt="" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('tall')" onerror="this.parentElement.classList.add('empty');this.remove()">`
         : ''}<span class="ph">${esc((p.tags || [])[0] || p.title)}</span></a>
-      <h3><a href="${url}">${esc(p.title)}</a></h3>
-      <p class="meta">${esc(p.year)}${p.role ? ` · ${esc(p.role)}` : ''}</p>
-      <p>${esc(p.short)}</p>
-      ${has(p.stack) ? `<p class="stack">${p.stack.map(esc).join(' · ')}</p>` : ''}
-      <p class="links">${projectLinks(p, true)}</p>
+      <div class="body">
+        <h3><a href="${url}">${esc(p.title)}</a></h3>
+        <p class="meta">${[(p.tags || [])[0], p.year, (p.role || '').split(' — ')[0]].filter(Boolean).map(esc).join(' · ')}</p>
+        <p>${esc(p.short)}</p>
+        ${has(p.stack) ? `<p class="stack">${p.stack.map(esc).join(' · ')}</p>` : ''}
+        <p class="links">${projectLinks(p, true)}</p>
+      </div>
     </li>`;
   }).join('');
 }

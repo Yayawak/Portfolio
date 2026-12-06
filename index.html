@@ -7,7 +7,7 @@
     <title>Apisit Thaweboon — Software Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Patrick+Hand+SC&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="site.css" />
     <link rel="icon" href="assets/profile-placeholder.svg" />
   </head>
@@ -16,46 +16,55 @@
     <header class="top wrap">
       <a class="name" href="./">Apisit Thaweboon</a>
       <nav aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#skills">Stack</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-        <a href="Resume SE Worldwide.pdf">Resume</a>
+        <a href="#work">work</a>
+        <a href="#skills">stack</a>
+        <a href="#experience">experience</a>
+        <a href="#contact">contact</a>
+        <a href="Resume SE Worldwide.pdf">resume</a>
       </nav>
     </header>
 
     <main class="wrap">
-      <section class="intro narrow">
-        <img class="avatar" src="https://github.com/Yayawak.png?size=160" width="80" height="80" alt="" onerror="this.remove()" />
-        <h1 id="intro-h">I'm Jay, a software engineer in Bangkok.</h1>
-        <p class="lead" id="intro-lead"></p>
-        <ul class="facts" id="facts"></ul>
-        <p class="links">
-          <a href="mailto:apisitthaweboon@gmail.com">apisitthaweboon@gmail.com</a>
-          <a href="https://github.com/Yayawak">GitHub</a>
-          <a href="https://www.linkedin.com/in/apisit-thaweboon-b292b7248">LinkedIn</a>
-          <a href="Resume SE Worldwide.pdf">Resume (PDF)</a>
-        </p>
+      <section class="hero">
+        <div class="bio">
+          <img class="avatar" src="https://github.com/Yayawak.png?size=160" width="64" height="64" alt="" onerror="this.remove()" />
+          <h1 id="intro-h" class="sr-only">I'm Jay, a software engineer in Bangkok.</h1>
+          <p class="hello" id="intro-hello"></p>
+          <p id="intro-lead"></p>
+          <div id="facts"></div>
+          <p class="social">
+            <a href="https://github.com/Yayawak">github<span>↗</span></a>
+            <a href="https://www.linkedin.com/in/apisit-thaweboon-b292b7248">linkedin<span>↗</span></a>
+            <a href="Resume SE Worldwide.pdf">resume<span>↗</span></a>
+            <a href="mailto:apisitthaweboon@gmail.com">email<span>↗</span></a>
+          </p>
+        </div>
+        <aside class="index" aria-label="At a glance">
+          <h2 class="tiny">experience</h2>
+          <ul id="side-exp"></ul>
+          <h2 class="tiny">recent work</h2>
+          <ul id="side-work"></ul>
+        </aside>
       </section>
 
       <section id="work" aria-labelledby="work-h">
-        <h2 id="work-h">Selected work</h2>
+        <h2 id="work-h">selected work</h2>
         <ol class="grid" id="work-list"></ol>
         <noscript><p>Project list needs JavaScript. Case studies are in <a href="data/projects.json">projects.json</a>.</p></noscript>
       </section>
 
       <section id="skills" aria-labelledby="skills-h">
-        <h2 id="skills-h">Tech stack</h2>
+        <h2 id="skills-h">tech stack</h2>
         <div class="tool-groups" id="tools"></div>
       </section>
 
       <section id="experience" class="narrow" aria-labelledby="exp-h">
-        <h2 id="exp-h">Experience</h2>
+        <h2 id="exp-h">experience</h2>
         <dl class="rows" id="exp-rows"></dl>
       </section>
 
       <section id="contact" class="narrow" aria-labelledby="contact-h">
-        <h2 id="contact-h">Contact</h2>
+        <h2 id="contact-h">say hi</h2>
         <p id="contact-note"></p>
         <p class="links">
           <a href="mailto:apisitthaweboon@gmail.com">apisitthaweboon@gmail.com</a>
@@ -66,7 +75,7 @@
       </section>
     </main>
 
-    <footer class="wrap foot">Apisit Thaweboon · Bangkok, Thailand</footer>
+    <footer class="wrap foot">made in bangkok · apisit thaweboon</footer>
     <script src="script.js"></script>
   </body>
 </html>
