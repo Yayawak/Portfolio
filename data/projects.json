@@ -10,7 +10,7 @@
     "role": "Solo — research, design, build",
     "year": "2026",
     "short": "A map that ranks 242 Bangkok dorms by what they really cost per month, not just rent.",
-    "summary": "Built to choose my own first-job dorm. Ranks dorms by true monthly cost (rent + utilities + commute + laundry) against salary, savings goal and move-in cash.",
+    "summary": "A decision tool built while choosing a dorm in Bangkok. Ranks dorms by true monthly cost (rent + utilities + commute + laundry) against income, a savings goal and move-in cash.",
     "github": "https://github.com/Yayawak/dorm-finder",
     "demo": "https://yayawak.github.io/dorm-finder/",
     "images": [
@@ -20,7 +20,7 @@
       "s4-compare.jpg",
       "s5-pipeline.jpg"
     ],
-    "overview": "Listing sites filter by rent only. A cheaper room far away can cost more once you add the commute, and the deposit decides whether you last until the first salary. I researched about 240 dorms across 11 zones in spreadsheets, then built a map that turns them into one decision: what each dorm really costs me per month and what is left to save.",
+    "overview": "Listing sites filter by rent only. A cheaper room far away can cost more once you add the commute, and the deposit decides whether the money lasts until the first salary. I researched about 240 dorms across 11 zones in spreadsheets, then built a map that turns them into one decision: what each dorm really costs per month and what is left to save. The public demo uses an example destination and made-up money figures.",
     "features": [
       "True monthly cost per dorm: rent, electricity and water at the dorm's own rates, commute on office days, laundry",
       "Commute model: BTS/MRT fare by stations, walk or motorbike-taxi legs, or own motorbike by road distance and fuel",
@@ -41,7 +41,8 @@
     ],
     "lessons": [
       "The useful number was never the rent; it was what is left to save",
-      "A tool used every day for a real decision gets better features than one built for a demo"
+      "A tool used every day for a real decision gets better features than one built for a demo",
+      "Publishing a personal tool means removing the personal parts first: destination, budget and schedule are now example values"
     ],
     "stack": [
       "JavaScript",
