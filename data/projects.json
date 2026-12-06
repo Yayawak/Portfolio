@@ -1,53 +1,108 @@
 [
   {
+    "id": "dorm-map",
+    "slug": "dorm-map",
+    "title": "Bangkok Dorm Map",
+    "tags": [
+      "Data",
+      "Personal tool"
+    ],
+    "role": "Solo — research, design, build",
+    "year": "2026",
+    "short": "A map that ranks 242 Bangkok dorms by what they really cost per month, not just rent.",
+    "summary": "Built to choose my own first-job dorm. Ranks dorms by true monthly cost (rent + utilities + commute + laundry) against salary, savings goal and move-in cash.",
+    "github": "https://github.com/Yayawak/dorm-finder",
+    "demo": "https://yayawak.github.io/dorm-finder/",
+    "images": [
+      "s1-map.jpg",
+      "s2-drawer.jpg",
+      "s3-top5.jpg",
+      "s4-compare.jpg",
+      "s5-pipeline.jpg"
+    ],
+    "overview": "Listing sites filter by rent only. A cheaper room far away can cost more once you add the commute, and the deposit decides whether you last until the first salary. I researched about 240 dorms across 11 zones in spreadsheets, then built a map that turns them into one decision: what each dorm really costs me per month and what is left to save.",
+    "features": [
+      "True monthly cost per dorm: rent, electricity and water at the dorm's own rates, commute on office days, laundry",
+      "Commute model: BTS/MRT fare by stations, walk or motorbike-taxi legs, or own motorbike by road distance and fuel",
+      "Weighted 0–100 score (price, travel time, looks, own reviews, online reviews) with adjustable weights and a Top 5",
+      "6-month cash-flow simulation with deposit, advance payment and first paycheck date",
+      "Compare up to 4 dorms, favourites, and a contact pipeline from messaged to booked"
+    ],
+    "architecture": "One index.html in vanilla JavaScript with d3, no build step. The base map (river, roads, parks, BTS/MRT lines) is drawn as SVG from OpenStreetMap data because the first version ran in a sandbox that blocked map tiles. Spreadsheet research goes through two Python scripts into dorms.json. A small threaded Python server saves state to a JSON file; as a static site it falls back to localStorage.",
+    "challenges": [
+      "Turning messy listing text (\"deposit 1 month + 1 month advance\") into numbers the cost model can use",
+      "Estimating commute cost before the new 17–45 THB rail fare scheme takes effect in January 2027",
+      "Keeping 240+ pins readable: zone hulls, label collision hiding, zoom up to 400x"
+    ],
+    "process": [
+      "Collected dorms and reviews in spreadsheets first, zone by zone",
+      "Built the map, then added the cost model once the spreadsheets could not answer the real question",
+      "Used it daily while contacting dorms, adding features when a real decision needed them"
+    ],
+    "lessons": [
+      "The useful number was never the rent; it was what is left to save",
+      "A tool used every day for a real decision gets better features than one built for a demo"
+    ],
+    "stack": [
+      "JavaScript",
+      "Python",
+      "Git"
+    ],
+    "highlights": [
+      "242 dorms, 11 zones",
+      "True cost model",
+      "Cash-flow simulation",
+      "Self-drawn OSM map"
+    ]
+  },
+  {
     "id": "fortoon",
     "slug": "fortoon",
     "title": "Fortoon - Cartoon Platform",
-    "tags": ["Full-Stack", "Platform"],
+    "tags": [
+      "Full-Stack",
+      "Platform"
+    ],
     "role": "Full-Stack Engineer",
     "year": "2023",
     "short": "A full-stack digital cartoon read / write platform",
-    "summary": "Built a scalable marketplace experience for virtual goods and gaming services, combining a polished storefront with transactional backend systems.",
+    "summary": "A web platform for reading, publishing and buying digital comics, with a community space where readers and creators interact.",
     "github": "",
     "demo": "",
-    "images": ["home.png", "create manga.png", "create post.png"],
+    "images": [
+      "home.png",
+      "create manga.png",
+      "create post.png"
+    ],
     "overview": "Fortoon is a responsive web platform that enables users to read, publish, and purchase digital comics while providing a community space for interaction between readers and creators.",
     "features": [
-      "Storefront with catalog browsing and search for virtual goods and gaming services",
-      "Concurrency-safe order processing with transactional consistency",
-      "Integrated payment gateways and user verification",
-      "Admin dashboard for order, inventory, and user management"
+      "Read comics in a responsive web reader",
+      "Creators publish manga chapters through a create-manga flow",
+      "Community posts between readers and creators",
+      "Purchase digital comics"
     ],
-    "architecture": "The backend exposes a REST API built on Next.js, backed by MySQL for durable transactional data and Redis for session state and hot-path caching. Order writes are wrapped in database transactions to keep inventory and payment state consistent under concurrent checkouts. The React.js frontend consumes the API directly, with a separate admin surface reusing the same service layer.",
-    "challenges": [
-      "Keeping inventory and order state consistent when multiple buyers checked out the same limited-stock item simultaneously",
-      "Integrating third-party payment providers while keeping failure and retry paths safe for the buyer and the ledger",
-      "Applying OWASP-aligned controls across authentication, input handling, and admin access"
-    ],
-    "process": [
-      "Modeled the order and payment domain before writing any UI, to get transaction boundaries right early",
-      "Built the admin tooling in parallel with the storefront so operational gaps surfaced during development, not after launch",
-      "Layered in caching and query tuning once the core transactional flow was correct and covered by tests"
-    ],
-    "lessons": [
-      "Transactional correctness is cheaper to design up front than to retrofit once real traffic hits shared inventory",
-      "Admin tooling is part of the product, not an afterthought — it shaped several API decisions"
-    ],
-    "stack": ["React.js", "Node.js", "MySQL", "Redis", "Docker", "CI/CD"],
-    "highlights": ["Concurrent order flow", "Transaction-safe payments", "Admin control panel", "Secure authentication"]
+    "architecture": "",
+    "challenges": [],
+    "process": [],
+    "lessons": [],
+    "stack": [],
+    "highlights": []
   },
   {
     "id": "marketplace",
     "slug": "marketplace",
     "title": "Marketplace Website",
-    "tags": ["Full-Stack", "E-Commerce"],
+    "tags": [
+      "Full-Stack",
+      "E-Commerce"
+    ],
     "role": "Full-Stack Engineer",
     "year": "2024",
     "short": "A full-stack marketplace for digital goods and gaming services with payments, concurrency, and admin tooling.",
     "summary": "Built a scalable marketplace experience for virtual goods and gaming services, combining a polished storefront with transactional backend systems.",
     "github": "",
     "demo": "",
-    "images": ["cover.jpg", "screen-1.jpg", "screen-2.jpg", "screen-3.jpg"],
+    "images": [],
     "overview": "A full-stack marketplace platform for virtual goods and gaming-related services, built with React.js, Express.js, MySQL, and Redis. The platform handles the full lifecycle of a digital storefront: browsing, checkout, payment, and post-purchase order management.",
     "features": [
       "Storefront with catalog browsing and search for virtual goods and gaming services",
@@ -70,21 +125,39 @@
       "Transactional correctness is cheaper to design up front than to retrofit once real traffic hits shared inventory",
       "Admin tooling is part of the product, not an afterthought — it shaped several API decisions"
     ],
-    "stack": ["React.js", "Node.js", "MySQL", "Redis", "Docker", "CI/CD"],
-    "highlights": ["Concurrent order flow", "Transaction-safe payments", "Admin control panel", "Secure authentication"]
+    "stack": [
+      "React.js",
+      "Node.js",
+      "MySQL",
+      "Redis",
+      "Docker",
+      "CI/CD"
+    ],
+    "highlights": [
+      "Concurrent order flow",
+      "Transaction-safe payments",
+      "Admin control panel",
+      "Secure authentication"
+    ]
   },
   {
     "id": "ai-image",
     "slug": "ai-image",
     "title": "AI Image Generation Platform",
-    "tags": ["AI", "SaaS"],
+    "tags": [
+      "AI",
+      "SaaS"
+    ],
     "role": "Frontend & Platform Engineer",
     "year": "2023",
     "short": "An AI-powered product for transforming text prompts into customized artwork with usage credits and dashboards.",
     "summary": "Delivered an AI image generation experience with prompt-driven generation, subscription-style credit handling, and a business-friendly admin layer.",
     "github": "",
     "demo": "",
-    "images": ["home.png", "admin.png"],
+    "images": [
+      "home.png",
+      "admin.png"
+    ],
     "overview": "A prompt-to-image product built with Next.js on the frontend, connected to the ChatGPT Sora API for generation. The platform wraps AI generation in a usable product layer: accounts, credits, and history, plus internal tools for the team running it.",
     "features": [
       "Prompt-driven image generation against the ChatGPT Sora API",
@@ -107,21 +180,37 @@
       "Third-party AI APIs need explicit timeout and retry handling baked into the product logic, not just the network layer",
       "Usage-based billing logic benefits from being designed alongside the feature it meters, not bolted on after"
     ],
-    "stack": ["Next.js", "TypeScript", "MySQL", "Node.js", "CI/CD"],
-    "highlights": ["Prompt-based generation", "Credit system", "Authentication", "Admin insight tools"]
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "MySQL",
+      "Node.js",
+      "CI/CD"
+    ],
+    "highlights": [
+      "Prompt-based generation",
+      "Credit system",
+      "Authentication",
+      "Admin insight tools"
+    ]
   },
   {
     "id": "deekub",
     "slug": "deekub",
     "title": "Deekub",
-    "tags": ["Mobile", "Social"],
+    "tags": [
+      "Mobile",
+      "Social"
+    ],
     "role": "Backend & Mobile Engineer",
     "year": "2022",
     "short": "A location-based social platform for nightlife venues with real-time interactions and discovery features.",
     "summary": "Created a mobile-first social platform connecting nightlife venues in Bangkok through location-aware experiences and real-time features.",
     "github": "",
     "demo": "",
-    "images": ["cover.png", "screen-1.png", "screen-2.png", "screen-3.png"],
+    "images": [
+      "cover.png"
+    ],
     "overview": "A cross-platform mobile app that connects users with nightlife venues in Bangkok through location-aware discovery and real-time social features, backed by a Go service layer built with clean architecture principles.",
     "features": [
       "Location-aware venue discovery and check-ins",
@@ -144,21 +233,39 @@
       "Separating domain logic from transport (REST vs WebSocket) early made adding real-time features far less disruptive later",
       "Mobile-first products need explicit design for intermittent connectivity, not just happy-path networking"
     ],
-    "stack": ["Golang", "Flutter", "PostgreSQL", "Docker", "WebSocket", "Redis"],
-    "highlights": ["Real-time messaging", "Location features", "Clean architecture", "Cloud deployment"]
+    "stack": [
+      "Golang",
+      "Flutter",
+      "PostgreSQL",
+      "Docker",
+      "WebSocket",
+      "Redis"
+    ],
+    "highlights": [
+      "Real-time messaging",
+      "Location features",
+      "Clean architecture",
+      "Cloud deployment"
+    ]
   },
   {
     "id": "curtain_inventory",
     "slug": "curtain_inventory",
     "title": "Inventory System",
-    "tags": ["Web", "Internal Tools"],
+    "tags": [
+      "Web",
+      "Internal Tools"
+    ],
     "role": "Full-Stack Engineer",
     "year": "2024",
     "short": "Custom web products for business workflows, dashboards, and internal operations.",
     "summary": "Delivered custom business-platform solutions with secure dashboards, workflows, and reliable deployment setups.",
     "github": "",
     "demo": "",
-    "images": ["home.png", "admin.png"],
+    "images": [
+      "home.png",
+      "admin.png"
+    ],
     "overview": "A set of internal and client-facing dashboards and workflow tools built with Vue.js and Spring Boot, focused on role-based access, operational visibility, and dependable deployment.",
     "features": [
       "Role-based access control across internal and client-facing views",
@@ -181,7 +288,19 @@
       "Getting role and permission modeling right early avoids painful rework as new workflows get added",
       "Shared backend, separate frontends is an effective pattern when internal and client audiences need different views of the same data"
     ],
-    "stack": ["Vue.js", "Spring Boot", "PostgreSQL", "Docker", "Nginx", "Linux"],
-    "highlights": ["Role-based access", "Business workflows", "Secure deployment", "Operational dashboards"]
+    "stack": [
+      "Vue.js",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "Nginx",
+      "Linux"
+    ],
+    "highlights": [
+      "Role-based access",
+      "Business workflows",
+      "Secure deployment",
+      "Operational dashboards"
+    ]
   }
 ]
