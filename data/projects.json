@@ -64,16 +64,23 @@
     "summary": "An AI language tutor that lives inside Telegram. Instead of waiting for the learner to open an app, it reaches out on a daily schedule with a lesson and a short conversation in the tone the learner picked.",
     "github": "",
     "demo": "",
-    "images": [],
+    "images": [
+      "assets/projects/wongteacher/dashboard.jpg",
+      "assets/projects/wongteacher/knowledge-graph.jpg",
+      "assets/projects/wongteacher/word-detail.jpg",
+      "assets/projects/wongteacher/community.jpg",
+      "assets/projects/wongteacher/admin.jpg"
+    ],
     "overview": "Language apps depend on the learner opening them. WongTeacher turns that around: the bot messages the learner at set times of day with a lesson and a short chat, so the habit keeps going without effort. It started as a personal tool for getting back into Chinese (HSK goals) and grew into a multi-user product that also supports Spanish from the same engine.",
     "features": [
       "Scheduled lessons pushed at the learner's own local times",
       "Persona tone the learner chooses (friend, mentor and others)",
-      "HSK-goal progression for Chinese, CEFR goals for Spanish, one engine for both",
-      "Admin dashboard with usage charts",
-      "Referral program and Telegram Stars payments in the plan"
+      "Telegram Mini App: dashboard with streak, progress and scores",
+      "Knowledge graph of every word and phrase learned, grouped by topic",
+      "HSK goals for Chinese, CEFR goals for Spanish, one engine for both",
+      "Admin dashboard with usage charts; referral program and Telegram Stars payments"
     ],
-    "architecture": "TypeScript backend on grammY (Telegram Bot API) with a scheduler and a send queue, timezone handling, and the Claude API for lesson and chat text. PostgreSQL through Drizzle ORM with versioned migrations, Upstash Redis, deployed on Vercel with CI on GitHub Actions. A separate React admin app built with CoreUI and Chart.js.",
+    "architecture": "TypeScript backend on grammY (Telegram Bot API) with a scheduler and a send queue, timezone handling, and the Claude API for lesson and chat text. A React + Vite Telegram Mini App for the dashboard and knowledge graph. PostgreSQL through Drizzle ORM with versioned migrations, Upstash Redis, deployed on Vercel with CI on GitHub Actions. A separate React admin app built with CoreUI and Chart.js.",
     "challenges": [],
     "process": [],
     "lessons": [],
@@ -81,11 +88,62 @@
       "TypeScript",
       "grammY",
       "Claude API",
+      "React",
+      "Vite",
       "PostgreSQL",
       "Drizzle ORM",
       "Redis",
-      "React",
       "Vercel"
+    ]
+  },
+  {
+    "id": "skateboard-shop",
+    "slug": "skateboard-shop",
+    "title": "SLAB Skate Supply — skateboard shop",
+    "tags": [
+      "E-commerce",
+      "Backend"
+    ],
+    "role": "Solo — design, backend, front end",
+    "year": "2026",
+    "short": "An online skateboard shop that holds its own stock, built to get orders, stock and payments right under load.",
+    "summary": "A full online shop for skateboards, parts, shoes and apparel, with a back office for checking payment slips, packing and shipping. The focus is on correctness: stock, concurrency, order states, permissions and tests, more than on feature count.",
+    "github": "https://github.com/Yayawak/skateboard-shop",
+    "demo": "",
+    "images": [
+      "assets/projects/skateboard-shop/home.jpg",
+      "assets/projects/skateboard-shop/pdp.jpg",
+      "assets/projects/skateboard-shop/checkout.jpg",
+      "assets/projects/skateboard-shop/pay.jpg",
+      "assets/projects/skateboard-shop/admin-dashboard.jpg",
+      "assets/projects/skateboard-shop/admin-verify-slip.jpg"
+    ],
+    "overview": "Small Thai shops sell through chat and lose track of stock when two people buy the last item. This shop reserves stock at checkout, expires unpaid orders after 24 hours, and gives the owner one dashboard of what to do today: slips to check, orders to pack, parcels to ship.",
+    "features": [
+      "Storefront: category and brand menus, shareable filters, size picker before add to bag, quick view",
+      "Guest bag that merges on login, one-page checkout",
+      "PromptPay QR with the exact amount, slip upload, parcel tracking, order history",
+      "Back office: 'to do today' dashboard, slip check with reasons, pack, tracking number, close or cancel with automatic stock return",
+      "Products with variants and images, stock in/adjust history, categories, brands, banners"
+    ],
+    "architecture": "Spring Boot modular monolith on Java 21 (Spring Modulith verifies module boundaries). Server-rendered Thymeleaf pages with HTMX and Alpine.js, styled with Tailwind. PostgreSQL with Flyway migrations, Spring Security, Docker Compose for local and production. 117 tests: unit, integration on real PostgreSQL through Testcontainers, and MockMvc security tests.",
+    "challenges": [
+      "Two people buying the last item: a conditional UPDATE reserves stock plus a DB CHECK constraint; a 50-thread test sells exactly 5 of 5",
+      "Double clicks and two admins at once: SELECT … FOR UPDATE, an order state machine and a version check",
+      "Unpaid orders: auto-expire after 24 hours with FOR UPDATE SKIP LOCKED and return the stock",
+      "Fake uploads: magic-byte checks, files stored outside the web root and served only after a permission check"
+    ],
+    "process": [],
+    "lessons": [],
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "Thymeleaf",
+      "HTMX",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Docker",
+      "Testcontainers"
     ]
   },
   {

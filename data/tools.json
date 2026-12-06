@@ -126,6 +126,21 @@
         "name": "Chart.js",
         "icon": "chartdotjs",
         "image": ""
+      },
+      {
+        "name": "Thymeleaf",
+        "icon": "thymeleaf",
+        "image": ""
+      },
+      {
+        "name": "HTMX",
+        "icon": "htmx",
+        "image": ""
+      },
+      {
+        "name": "Alpine.js",
+        "icon": "alpinedotjs",
+        "image": ""
       }
     ]
   },
@@ -275,6 +290,11 @@
       {
         "name": "Upstash",
         "icon": "upstash",
+        "image": ""
+      },
+      {
+        "name": "Flyway",
+        "icon": "flyway",
         "image": ""
       }
     ]
