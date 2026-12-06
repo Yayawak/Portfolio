@@ -2,7 +2,7 @@
 
 Live: https://yayawak.github.io/Portfolio/
 
-Static site (HTML + CSS + one script), no build step. Content lives in `data/*.json`; every push to `main` redeploys GitHub Pages (`.github/workflows/static.yml`) in about a minute.
+Static site (HTML + CSS + one script), no build step. Look: warm paper background, plum accent, Patrick Hand SC headings, Hanken Grotesk body, DM Mono details (all in `site.css` variables at the top). Previous looks are kept in `snapshot-*` branches. Content lives in `data/*.json`; every push to `main` redeploys GitHub Pages (`.github/workflows/static.yml`) in about a minute.
 
 ## แก้เนื้อหา (ไม่ต้องแตะโค้ด)
 
