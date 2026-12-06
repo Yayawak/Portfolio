@@ -1,0 +1,282 @@
+[
+  {
+    "group": "Languages",
+    "items": [
+      {
+        "name": "Go",
+        "icon": "go",
+        "image": ""
+      },
+      {
+        "name": "Java",
+        "icon": "openjdk",
+        "image": ""
+      },
+      {
+        "name": "TypeScript",
+        "icon": "typescript",
+        "image": ""
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript",
+        "image": ""
+      },
+      {
+        "name": "Python",
+        "icon": "python",
+        "image": ""
+      },
+      {
+        "name": "Dart",
+        "icon": "dart",
+        "image": ""
+      },
+      {
+        "name": "Kotlin",
+        "icon": "kotlin",
+        "image": ""
+      },
+      {
+        "name": "C",
+        "icon": "c",
+        "image": ""
+      },
+      {
+        "name": "C++",
+        "icon": "cplusplus",
+        "image": ""
+      },
+      {
+        "name": "R",
+        "icon": "r",
+        "image": ""
+      },
+      {
+        "name": "SQL",
+        "icon": "postgresql",
+        "image": ""
+      },
+      {
+        "name": "Shell",
+        "icon": "gnubash",
+        "image": ""
+      }
+    ]
+  },
+  {
+    "group": "Frontend & mobile",
+    "items": [
+      {
+        "name": "React",
+        "icon": "react",
+        "image": ""
+      },
+      {
+        "name": "Next.js",
+        "icon": "nextdotjs",
+        "image": ""
+      },
+      {
+        "name": "Vue",
+        "icon": "vuedotjs",
+        "image": ""
+      },
+      {
+        "name": "SvelteKit",
+        "icon": "svelte",
+        "image": ""
+      },
+      {
+        "name": "Flutter",
+        "icon": "flutter",
+        "image": ""
+      },
+      {
+        "name": "Tailwind CSS",
+        "icon": "tailwindcss",
+        "image": ""
+      },
+      {
+        "name": "Vite",
+        "icon": "vite",
+        "image": ""
+      },
+      {
+        "name": "Bootstrap",
+        "icon": "bootstrap",
+        "image": ""
+      },
+      {
+        "name": "MUI",
+        "icon": "mui",
+        "image": ""
+      },
+      {
+        "name": "d3",
+        "icon": "d3",
+        "image": ""
+      },
+      {
+        "name": "shadcn/ui",
+        "icon": "shadcnui",
+        "image": ""
+      },
+      {
+        "name": "Chart.js",
+        "icon": "chartdotjs",
+        "image": ""
+      }
+    ]
+  },
+  {
+    "group": "Backend",
+    "items": [
+      {
+        "name": "Node.js",
+        "icon": "nodedotjs",
+        "image": ""
+      },
+      {
+        "name": "Express",
+        "icon": "express",
+        "image": ""
+      },
+      {
+        "name": "Spring Boot",
+        "icon": "springboot",
+        "image": ""
+      },
+      {
+        "name": "Django",
+        "icon": "django",
+        "image": ""
+      },
+      {
+        "name": "Flask",
+        "icon": "flask",
+        "image": ""
+      },
+      {
+        "name": "Socket.IO",
+        "icon": "socketdotio",
+        "image": ""
+      },
+      {
+        "name": "RabbitMQ",
+        "icon": "rabbitmq",
+        "image": ""
+      },
+      {
+        "name": "Prisma",
+        "icon": "prisma",
+        "image": ""
+      },
+      {
+        "name": "Drizzle ORM",
+        "icon": "drizzle",
+        "image": ""
+      },
+      {
+        "name": "Telegram Bot API",
+        "icon": "telegram",
+        "image": ""
+      },
+      {
+        "name": "Claude API",
+        "icon": "claude",
+        "image": ""
+      },
+      {
+        "name": "Zod",
+        "icon": "zod",
+        "image": ""
+      },
+      {
+        "name": "Vitest",
+        "icon": "vitest",
+        "image": ""
+      }
+    ]
+  },
+  {
+    "group": "Data & ops",
+    "items": [
+      {
+        "name": "PostgreSQL",
+        "icon": "postgresql",
+        "image": ""
+      },
+      {
+        "name": "MySQL",
+        "icon": "mysql",
+        "image": ""
+      },
+      {
+        "name": "MongoDB",
+        "icon": "mongodb",
+        "image": ""
+      },
+      {
+        "name": "SQLite",
+        "icon": "sqlite",
+        "image": ""
+      },
+      {
+        "name": "Redis",
+        "icon": "redis",
+        "image": ""
+      },
+      {
+        "name": "Supabase",
+        "icon": "supabase",
+        "image": ""
+      },
+      {
+        "name": "Docker",
+        "icon": "docker",
+        "image": ""
+      },
+      {
+        "name": "Nginx",
+        "icon": "nginx",
+        "image": ""
+      },
+      {
+        "name": "Linux",
+        "icon": "linux",
+        "image": ""
+      },
+      {
+        "name": "DigitalOcean",
+        "icon": "digitalocean",
+        "image": ""
+      },
+      {
+        "name": "Vercel",
+        "icon": "vercel",
+        "image": ""
+      },
+      {
+        "name": "GitHub Actions",
+        "icon": "githubactions",
+        "image": ""
+      },
+      {
+        "name": "Git",
+        "icon": "git",
+        "image": ""
+      },
+      {
+        "name": "Cloudinary",
+        "icon": "cloudinary",
+        "image": ""
+      },
+      {
+        "name": "Upstash",
+        "icon": "upstash",
+        "image": ""
+      }
+    ]
+  }
+]

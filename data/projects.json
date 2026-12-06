@@ -14,11 +14,11 @@
     "github": "https://github.com/Yayawak/dorm-finder",
     "demo": "https://yayawak.github.io/dorm-finder/",
     "images": [
-      "s1-map.jpg",
-      "s2-drawer.jpg",
-      "s3-top5.jpg",
-      "s4-compare.jpg",
-      "s5-pipeline.jpg"
+      "assets/projects/dorm-map/s1-map.jpg",
+      "assets/projects/dorm-map/s2-drawer.jpg",
+      "assets/projects/dorm-map/s3-top5.jpg",
+      "assets/projects/dorm-map/s4-compare.jpg",
+      "assets/projects/dorm-map/s5-pipeline.jpg"
     ],
     "overview": "Listing sites filter by rent only. A cheaper room far away can cost more once you add the commute, and the deposit decides whether the money lasts until the first salary. I researched about 240 dorms across 11 zones in spreadsheets, then built a map that turns them into one decision: what each dorm really costs per month and what is left to save. The public demo uses an example destination and made-up money figures.",
     "features": [
@@ -48,12 +48,159 @@
       "JavaScript",
       "Python",
       "Git"
+    ]
+  },
+  {
+    "id": "wongteacher",
+    "slug": "wongteacher",
+    "title": "WongTeacher — Telegram language tutor",
+    "tags": [
+      "AI",
+      "Telegram bot"
     ],
-    "highlights": [
-      "242 dorms, 11 zones",
-      "True cost model",
-      "Cash-flow simulation",
-      "Self-drawn OSM map"
+    "role": "Solo — product, backend, admin",
+    "year": "2026",
+    "short": "A Telegram bot that sends a short Chinese lesson and a check-in message at fixed times every day.",
+    "summary": "An AI language tutor that lives inside Telegram. Instead of waiting for the learner to open an app, it reaches out on a daily schedule with a lesson and a short conversation in the tone the learner picked.",
+    "github": "",
+    "demo": "",
+    "images": [],
+    "overview": "Language apps depend on the learner opening them. WongTeacher turns that around: the bot messages the learner at set times of day with a lesson and a short chat, so the habit keeps going without effort. It started as a personal tool for getting back into Chinese (HSK goals) and grew into a multi-user product that also supports Spanish from the same engine.",
+    "features": [
+      "Scheduled lessons pushed at the learner's own local times",
+      "Persona tone the learner chooses (friend, mentor and others)",
+      "HSK-goal progression for Chinese, CEFR goals for Spanish, one engine for both",
+      "Admin dashboard with usage charts",
+      "Referral program and Telegram Stars payments in the plan"
+    ],
+    "architecture": "TypeScript backend on grammY (Telegram Bot API) with a scheduler and a send queue, timezone handling, and the Claude API for lesson and chat text. PostgreSQL through Drizzle ORM with versioned migrations, Upstash Redis, deployed on Vercel with CI on GitHub Actions. A separate React admin app built with CoreUI and Chart.js.",
+    "challenges": [],
+    "process": [],
+    "lessons": [],
+    "stack": [
+      "TypeScript",
+      "grammY",
+      "Claude API",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Redis",
+      "React",
+      "Vercel"
+    ]
+  },
+  {
+    "id": "cue-club",
+    "slug": "cue-club",
+    "title": "Cue Club — snooker & pool club manager",
+    "tags": [
+      "Web app",
+      "Small business"
+    ],
+    "role": "Solo — design, build",
+    "year": "2026",
+    "short": "Table status, bookings, walk-ins, timed sessions and billing for a small snooker and pool club.",
+    "summary": "A web app for running a small snooker and pool club day to day: which tables are free, who booked what, how long each table has been played, and what to charge.",
+    "github": "",
+    "demo": "",
+    "images": [],
+    "overview": "Small clubs track tables on paper and work out bills by hand. Cue Club puts every table on one dashboard and lets the server do the timing and the maths, so the bill at checkout is always the same as the rate times the minutes played.",
+    "features": [
+      "Dashboard of every table: available, reserved, in use, awaiting payment",
+      "Bookings and walk-ins, check-in starts the timer",
+      "Server-side billing (rate × minutes) at checkout",
+      "Cash or bank-transfer payment and a daily sales view"
+    ],
+    "architecture": "TypeScript monorepo: React 18 + Vite front end and a Node/Express API. Drizzle ORM on SQLite (libSQL driver), so it runs with no database server and creates and seeds its own database on first start. Tests with Vitest.",
+    "challenges": [],
+    "process": [],
+    "lessons": [],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "Drizzle ORM",
+      "SQLite",
+      "Vitest"
+    ]
+  },
+  {
+    "id": "legends-of-the-arena",
+    "slug": "legends-of-the-arena",
+    "title": "Legends of the Arena — strategy auto-battler",
+    "tags": [
+      "Game",
+      "Multiplayer"
+    ],
+    "role": "Solo — game design, engine",
+    "year": "2026",
+    "short": "A multiplayer auto-battler where the map, weather and world events change every match, and each player levels a commander between games.",
+    "summary": "An online real-time strategy game in the auto-battler style. Players draft and position units on a hex grid; fights play out automatically, and the world around them (terrain, weather, events, bosses) changes how each match goes.",
+    "github": "",
+    "demo": "",
+    "images": [],
+    "overview": "Most auto-battlers compete on how many champions they have. This one is built around a living world: a shared map with biomes that give bonuses, territory to capture between rounds, weather and world events that hit every player at once, and a persistent commander that grows from match to match.",
+    "features": [
+      "Deterministic combat on a hex grid: targeting, movement, mana and abilities, damage types, status effects",
+      "Units with branching evolution trees and per-unit skill trees",
+      "Economy, shop with shared pool, traits and items, all loaded from config",
+      "Biomes, territory control, weather and world events",
+      "Accounts with persistent commanders, progression and collections"
+    ],
+    "architecture": "TypeScript monorepo. The simulation core is a pure library with a fixed tick and seeded random numbers, so any match can be replayed from its seed, config version and inputs. All gameplay content (units, abilities, traits, commanders, world) is data in JSON validated with zod, so balance changes need no code change. A platform package handles accounts and commanders on a SQL database. CI on GitHub Actions.",
+    "challenges": [],
+    "process": [
+      "Wrote the product requirements, architecture and roadmap first",
+      "Built the engine foundation: hex grid, event system, modifiers, deterministic simulation",
+      "Built the player platform: accounts and persistent commanders",
+      "Next: matches, world events and bosses, phase by phase"
+    ],
+    "lessons": [],
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "zod",
+      "SQL",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "id": "portal-mor",
+    "slug": "portal-mor",
+    "title": "Portal-Mor — community for making friends",
+    "tags": [
+      "Social",
+      "Web app"
+    ],
+    "role": "Solo — product, full stack",
+    "year": "2024–2026",
+    "short": "An online community for meeting new friends, with profiles you can decorate, group spaces, chat and stories.",
+    "summary": "A social platform where people find friends with shared interests. Members build a profile page they can decorate freely, join small groups, chat, and read and write stories.",
+    "github": "",
+    "demo": "",
+    "images": [],
+    "overview": "Big social networks all look the same and are hard to make friends on. Portal-Mor brings back the feel of early social sites: a profile you can make your own, small groups with their own pages and chat rooms, and a 'campfire' that shows who is reading the same category so you can wave or start a chat.",
+    "features": [
+      "Decoratable profiles (GIFs, stickers, music, cursors, drag-and-drop layout)",
+      "Groups with their own page and group chat",
+      "Real-time chat and notifications",
+      "Stories with paid chapters, tips and writer payouts",
+      "Admin back office: roles, finance, moderation and audit history"
+    ],
+    "architecture": "Next.js (App Router) with Tailwind and shadcn on the front end. Express + TypeScript backend with Prisma on MySQL, Socket.IO for chat and notifications, Redis for cache, rate limits and queues. Images and media on Cloudinary. Over 50 integration tests on the backend, documentation with requirement ids and decision records.",
+    "challenges": [],
+    "process": [],
+    "lessons": [],
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "Express",
+      "Prisma",
+      "MySQL",
+      "Socket.IO",
+      "Redis"
     ]
   },
   {
@@ -71,9 +218,9 @@
     "github": "",
     "demo": "",
     "images": [
-      "home.png",
-      "create manga.png",
-      "create post.png"
+      "assets/projects/fortoon/home.png",
+      "assets/projects/fortoon/create manga.png",
+      "assets/projects/fortoon/create post.png"
     ],
     "overview": "Fortoon is a responsive web platform that enables users to read, publish, and purchase digital comics while providing a community space for interaction between readers and creators.",
     "features": [
@@ -86,8 +233,7 @@
     "challenges": [],
     "process": [],
     "lessons": [],
-    "stack": [],
-    "highlights": []
+    "stack": []
   },
   {
     "id": "marketplace",
@@ -133,12 +279,6 @@
       "Redis",
       "Docker",
       "CI/CD"
-    ],
-    "highlights": [
-      "Concurrent order flow",
-      "Transaction-safe payments",
-      "Admin control panel",
-      "Secure authentication"
     ]
   },
   {
@@ -156,8 +296,8 @@
     "github": "",
     "demo": "",
     "images": [
-      "home.png",
-      "admin.png"
+      "assets/projects/ai-image/home.png",
+      "assets/projects/ai-image/admin.png"
     ],
     "overview": "A prompt-to-image product built with Next.js on the frontend, connected to the ChatGPT Sora API for generation. The platform wraps AI generation in a usable product layer: accounts, credits, and history, plus internal tools for the team running it.",
     "features": [
@@ -187,12 +327,6 @@
       "MySQL",
       "Node.js",
       "CI/CD"
-    ],
-    "highlights": [
-      "Prompt-based generation",
-      "Credit system",
-      "Authentication",
-      "Admin insight tools"
     ]
   },
   {
@@ -210,7 +344,7 @@
     "github": "",
     "demo": "",
     "images": [
-      "cover.png"
+      "assets/projects/deekub/cover.png"
     ],
     "overview": "A cross-platform mobile app that connects users with nightlife venues in Bangkok through location-aware discovery and real-time social features, backed by a Go service layer built with clean architecture principles.",
     "features": [
@@ -241,12 +375,6 @@
       "Docker",
       "WebSocket",
       "Redis"
-    ],
-    "highlights": [
-      "Real-time messaging",
-      "Location features",
-      "Clean architecture",
-      "Cloud deployment"
     ]
   },
   {
@@ -264,8 +392,8 @@
     "github": "",
     "demo": "",
     "images": [
-      "home.png",
-      "admin.png"
+      "assets/projects/curtain_inventory/home.png",
+      "assets/projects/curtain_inventory/admin.png"
     ],
     "overview": "A set of internal and client-facing dashboards and workflow tools built with Vue.js and Spring Boot, focused on role-based access, operational visibility, and dependable deployment.",
     "features": [
@@ -296,12 +424,6 @@
       "Docker",
       "Nginx",
       "Linux"
-    ],
-    "highlights": [
-      "Role-based access",
-      "Business workflows",
-      "Secure deployment",
-      "Operational dashboards"
     ]
   }
 ]

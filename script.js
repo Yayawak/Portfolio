@@ -1,9 +1,23 @@
-// Renders the project list (index.html) and one case study (project.html?id=slug)
-// from data/projects.json. Sections without content are left out.
+// Renders the home page (index.html) and one case study (project.html?id=slug).
+// All content lives in data/*.json, edited by hand or through Pages CMS (.pages.yml).
+//   data/site.json      intro text, facts, experience, contact note
+//   data/tools.json     tech stack icons, grouped
+//   data/projects.json  projects, in display order
+// Sections without content are left out.
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const img = (p, file) => `assets/projects/${encodeURIComponent(p.slug)}/${encodeURIComponent(file)}`;
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
+const $ = (id) => document.getElementById(id);
+const getJSON = (f) => fetch(f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
+// Image paths: "assets/..." or "/assets/..." (from the CMS) are used as is, relative to the site.
+// A bare file name is looked up in assets/projects/<slug>/ (older entries).
+function img(p, file) {
+  const f = String(file || '').replace(/^\/+/, '');
+  if (/^https?:/.test(f)) return f;
+  if (f.includes('/')) return f.split('/').map(encodeURIComponent).join('/');
+  return `assets/projects/${encodeURIComponent(p.slug)}/${encodeURIComponent(f)}`;
+}
 
 function projectLinks(p, withCase) {
   const out = [];
@@ -13,20 +27,53 @@ function projectLinks(p, withCase) {
   return out.join('');
 }
 
+function renderSite(s) {
+  if (!s || !$('intro-h')) return;
+  $('intro-h').textContent = s.headline || '';
+  $('intro-lead').textContent = s.lead || '';
+  $('facts').innerHTML = (s.facts || []).map((f) => `<li>${esc(f)}</li>`).join('');
+  $('exp-rows').innerHTML = (s.experience || []).map((e) =>
+    `<div><dt>${esc(e.when)}</dt><dd><strong>${esc(e.title)}</strong>${e.detail ? `<br />${esc(e.detail)}` : ''}</dd></div>`).join('');
+  $('contact-note').textContent = s.contact_note || '';
+}
+
+function iconFallback(el) {
+  const cdn = el.dataset.cdn;
+  if (cdn && el.src !== cdn) { el.dataset.cdn = ''; el.src = cdn; } else el.remove();
+}
+
+function renderTools(groups) {
+  const root = $('tools');
+  if (!root || !groups) return;
+  root.innerHTML = groups.map((g) => `
+    <div class="tool-group">
+      <h3>${esc(g.group)}</h3>
+      <ul class="tools">${(g.items || []).map((t) => {
+        const src = t.image ? img({}, t.image) : t.icon ? `assets/icons/${encodeURIComponent(t.icon)}.svg` : '';
+        const cdn = t.icon ? `https://cdn.simpleicons.org/${encodeURIComponent(t.icon)}` : '';
+        // Icons are stored in assets/icons/<slug>.svg; a new slug not stored yet loads from the simpleicons CDN.
+        return `<li>${src ? `<img src="${esc(src)}" data-cdn="${esc(cdn)}" alt="" width="20" height="20" onerror="iconFallback(this)">` : ''}<span>${esc(t.name)}</span></li>`;
+      }).join('')}</ul>
+    </div>`).join('');
+}
+
 function renderList(projects) {
-  const list = document.getElementById('work-list');
+  const list = $('work-list');
   if (!list) return;
-  list.innerHTML = projects.map((p) => `
-    <li class="item${has(p.images) ? '' : ' no-img'}">
-      ${has(p.images) ? `<a class="shot" href="project.html?id=${encodeURIComponent(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${img(p, p.images[0])}" alt="" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('tall')" onerror="this.closest('.item').classList.add('no-img');this.parentElement.remove()"></a>` : ''}
-      <div>
-        <h3><a href="project.html?id=${encodeURIComponent(p.slug)}">${esc(p.title)}</a></h3>
-        <p class="meta">${esc(p.year)} · ${esc(p.role)}</p>
-        <p>${esc(p.short)}</p>
-        ${has(p.stack) ? `<p class="stack">${p.stack.map(esc).join(', ')}</p>` : ''}
-        <p class="links">${projectLinks(p, true)}</p>
-      </div>
-    </li>`).join('');
+  list.innerHTML = projects.map((p) => {
+    const url = `project.html?id=${encodeURIComponent(p.slug)}`;
+    return `
+    <li class="card">
+      <a class="shot${has(p.images) ? '' : ' empty'}" href="${url}" tabindex="-1" aria-hidden="true">${has(p.images)
+        ? `<img src="${img(p, p.images[0])}" alt="" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('tall')" onerror="this.parentElement.classList.add('empty');this.remove()">`
+        : ''}<span class="ph">${esc((p.tags || [])[0] || p.title)}</span></a>
+      <h3><a href="${url}">${esc(p.title)}</a></h3>
+      <p class="meta">${esc(p.year)}${p.role ? ` · ${esc(p.role)}` : ''}</p>
+      <p>${esc(p.short)}</p>
+      ${has(p.stack) ? `<p class="stack">${p.stack.map(esc).join(' · ')}</p>` : ''}
+      <p class="links">${projectLinks(p, true)}</p>
+    </li>`;
+  }).join('');
 }
 
 function section(title, html) {
@@ -35,20 +82,19 @@ function section(title, html) {
 const ul = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
 function renderCase(projects) {
-  const root = document.getElementById('case');
-  if (!root) return;
+  if (!$('case')) return;
   const slug = new URLSearchParams(location.search).get('id');
   const i = projects.findIndex((p) => p.slug === slug);
   if (i < 0) {
-    document.getElementById('p-title').textContent = 'Project not found';
+    $('p-title').textContent = 'Project not found';
     return;
   }
   const p = projects[i];
   document.title = `${p.title} — Apisit Thaweboon`;
-  document.getElementById('p-title').textContent = p.title;
-  document.getElementById('p-meta').textContent = [p.year, p.role, ...(p.tags || [])].filter(Boolean).join(' · ');
-  document.getElementById('p-summary').textContent = p.summary;
-  document.getElementById('p-links').innerHTML = projectLinks(p, false);
+  $('p-title').textContent = p.title;
+  $('p-meta').textContent = [p.year, p.role, ...(p.tags || [])].filter(Boolean).join(' · ');
+  $('p-summary').textContent = p.summary;
+  $('p-links').innerHTML = projectLinks(p, false);
 
   const body = [];
   if (has(p.images)) {
@@ -61,15 +107,17 @@ function renderCase(projects) {
   if (has(p.process)) body.push(section('Process', `<ol>${p.process.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`));
   if (has(p.lessons)) body.push(section('What I learned', ul(p.lessons)));
   if (has(p.stack)) body.push(section('Stack', `<p class="stack">${p.stack.map(esc).join(', ')}</p>`));
-  document.getElementById('p-body').innerHTML = body.join('');
+  $('p-body').innerHTML = body.join('');
 
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
-  document.getElementById('p-switch').innerHTML =
+  $('p-switch').innerHTML =
     `<a href="project.html?id=${encodeURIComponent(prev.slug)}">← ${esc(prev.title)}</a><a href="project.html?id=${encodeURIComponent(next.slug)}">${esc(next.title)} →</a>`;
 }
 
-fetch('data/projects.json')
-  .then((r) => r.json())
-  .then((projects) => { renderList(projects); renderCase(projects); })
-  .catch((e) => console.error('Could not load projects', e));
+Promise.all([getJSON('data/site.json'), getJSON('data/tools.json'), getJSON('data/projects.json')])
+  .then(([site, tools, projects]) => {
+    renderSite(site);
+    renderTools(tools);
+    if (projects) { renderList(projects); renderCase(projects); }
+  });

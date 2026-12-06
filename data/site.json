@@ -1,0 +1,28 @@
+{
+  "headline": "I'm Jay, a software engineer in Bangkok.",
+  "lead": "I build backends in Go and Java, web apps in React and Next.js, and mobile apps in Flutter. Most of my work is for real clients who need a system running end to end: data model, API, interface, deployment.",
+  "facts": [
+    "4+ years building software, 20+ projects delivered",
+    "Freelance software engineer since 2023",
+    "Backend developer at KDAI, 2024–2025",
+    "BSc Computer Science, KMITL, 2022–2026 (GPA 3.46)"
+  ],
+  "experience": [
+    {
+      "when": "2023 – now",
+      "title": "Freelance Software Engineer",
+      "detail": "Custom software for clients found through my Facebook business page. I run each project directly with the client, from requirements and system design to development and deployment."
+    },
+    {
+      "when": "2024 – 2025",
+      "title": "Backend Developer, KDAI",
+      "detail": ""
+    },
+    {
+      "when": "2022 – 2026",
+      "title": "BSc Computer Science, King Mongkut's Institute of Technology Ladkrabang",
+      "detail": "GPA 3.46, Second Class Honours"
+    }
+  ],
+  "contact_note": "Open to software engineer, backend and full-stack roles, on site in Bangkok or remote."
+}

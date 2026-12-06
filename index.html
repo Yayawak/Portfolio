@@ -17,6 +17,7 @@
       <a class="name" href="./">Apisit Thaweboon</a>
       <nav aria-label="Primary">
         <a href="#work">Work</a>
+        <a href="#skills">Stack</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
         <a href="Resume SE Worldwide.pdf">Resume</a>
@@ -24,16 +25,11 @@
     </header>
 
     <main class="wrap">
-      <section class="intro">
+      <section class="intro narrow">
         <img class="avatar" src="https://github.com/Yayawak.png?size=160" width="80" height="80" alt="" onerror="this.remove()" />
-        <h1>I'm Jay, a software engineer in Bangkok.</h1>
-        <p class="lead">I build backends in Go and Java, web apps in React and Next.js, and mobile apps in Flutter. Most of my work is for real clients who need a system running end to end: data model, API, interface, deployment.</p>
-        <ul class="facts">
-          <li>4+ years building software, 20+ projects delivered</li>
-          <li>Freelance software engineer since 2023</li>
-          <li>Backend developer at KDAI, 2024–2025</li>
-          <li>BSc Computer Science, KMITL, 2022–2026 (GPA 3.46)</li>
-        </ul>
+        <h1 id="intro-h">I'm Jay, a software engineer in Bangkok.</h1>
+        <p class="lead" id="intro-lead"></p>
+        <ul class="facts" id="facts"></ul>
         <p class="links">
           <a href="mailto:apisitthaweboon@gmail.com">apisitthaweboon@gmail.com</a>
           <a href="https://github.com/Yayawak">GitHub</a>
@@ -44,32 +40,23 @@
 
       <section id="work" aria-labelledby="work-h">
         <h2 id="work-h">Selected work</h2>
-        <ol class="work" id="work-list"></ol>
+        <ol class="grid" id="work-list"></ol>
         <noscript><p>Project list needs JavaScript. Case studies are in <a href="data/projects.json">projects.json</a>.</p></noscript>
       </section>
 
-      <section id="experience" aria-labelledby="exp-h">
-        <h2 id="exp-h">Experience</h2>
-        <dl class="rows">
-          <div><dt>2023 – now</dt><dd><strong>Freelance Software Engineer</strong><br />Custom software for clients found through my Facebook business page. I run each project directly with the client, from requirements and system design to development and deployment.</dd></div>
-          <div><dt>2024 – 2025</dt><dd><strong>Backend Developer, KDAI</strong></dd></div>
-          <div><dt>2022 – 2026</dt><dd><strong>BSc Computer Science, King Mongkut's Institute of Technology Ladkrabang</strong><br />GPA 3.46, Second Class Honours</dd></div>
-        </dl>
-      </section>
-
       <section id="skills" aria-labelledby="skills-h">
-        <h2 id="skills-h">Tools I use</h2>
-        <dl class="rows">
-          <div><dt>Languages</dt><dd>Go, Java, TypeScript, JavaScript, Python, Dart, Kotlin, SQL, Shell</dd></div>
-          <div><dt>Backend</dt><dd>REST APIs, WebSocket, Spring Boot, Node.js, RabbitMQ, Redis</dd></div>
-          <div><dt>Frontend & mobile</dt><dd>React, Next.js, Vue, SvelteKit, Flutter, Tailwind</dd></div>
-          <div><dt>Data & ops</dt><dd>PostgreSQL, MySQL, MongoDB, SQLite, Docker, Nginx, Linux, DigitalOcean, CI/CD</dd></div>
-        </dl>
+        <h2 id="skills-h">Tech stack</h2>
+        <div class="tool-groups" id="tools"></div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-h">
+      <section id="experience" class="narrow" aria-labelledby="exp-h">
+        <h2 id="exp-h">Experience</h2>
+        <dl class="rows" id="exp-rows"></dl>
+      </section>
+
+      <section id="contact" class="narrow" aria-labelledby="contact-h">
         <h2 id="contact-h">Contact</h2>
-        <p>Open to software engineer, backend and full-stack roles, on site in Bangkok or remote.</p>
+        <p id="contact-note"></p>
         <p class="links">
           <a href="mailto:apisitthaweboon@gmail.com">apisitthaweboon@gmail.com</a>
           <a href="tel:+66967349476">+66 96 734 9476</a>
