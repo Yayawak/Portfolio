@@ -60,12 +60,21 @@
       "Security audits pay off before the first paying customer, not after."
     ],
     "stack": [
-      "Frontend: Next.js (App Router), React, TypeScript, TailwindCSS, shadcn/ui",
-      "Backend and data: Supabase (Auth, Postgres with RLS, Storage, Realtime)",
-      "AI: OpenAI, Vercel AI SDK, LangGraph",
-      "Background jobs and rate limiting: Trigger.dev, Upstash Redis",
-      "Integrations: LINE Messaging API, Omise (card and PromptPay), Resend (email)",
-      "Testing and CI/CD: Vitest, Playwright, GitHub Actions, Vercel"
+      "Next.js",
+      "Typescript",
+      "TailwindCSS",
+      "Supabase",
+      "OpenAI",
+      "LangGraph",
+      "Trigger.dev",
+      "Redis",
+      "Line Messaging Api",
+      "Omise",
+      "Resend",
+      "Vitest",
+      "Playwright",
+      "Github Actions",
+      "Vercel"
     ]
   },
   {
