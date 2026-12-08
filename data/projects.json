@@ -69,6 +69,48 @@
     ]
   },
   {
+    "title": "Portal-Mor — community for making friends",
+    "slug": "portal-mor",
+    "id": "portal-mor",
+    "year": "2024–2026",
+    "role": "Solo — product, full stack",
+    "tags": [
+      "Social",
+      "Web app"
+    ],
+    "short": "An online community for meeting new friends, with profiles you can decorate, group spaces, chat and stories.",
+    "summary": "A social platform where people find friends with shared interests. Members build a profile page they can decorate freely, join small groups, chat, and read and write stories.",
+    "images": [
+      "/assets/home page.png",
+      "/assets/write new post.png",
+      "/assets/post reader.png",
+      "/assets/board page.png",
+      "/assets/world 1.png",
+      "/assets/chat page.png",
+      "/assets/shop.png",
+      "/assets/profile edited.png"
+    ],
+    "overview": "Big social networks all look the same and are hard to make friends on. Portal-Mor brings back the feel of early social sites: a profile you can make your own, small groups with their own pages and chat rooms, and a 'campfire' that shows who is reading the same category so you can wave or start a chat.",
+    "features": [
+      "Decoratable profiles (GIFs, stickers, music, cursors, drag-and-drop layout)",
+      "Groups with their own page and group chat",
+      "Real-time chat and notifications",
+      "Stories with paid chapters, tips and writer payouts",
+      "Admin back office: roles, finance, moderation and audit history"
+    ],
+    "architecture": "Next.js (App Router) with Tailwind and shadcn on the front end. Express + TypeScript backend with Prisma on MySQL, Socket.IO for chat and notifications, Redis for cache, rate limits and queues. Images and media on Cloudinary. Over 50 integration tests on the backend, documentation with requirement ids and decision records.",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "Express",
+      "Prisma",
+      "MySQL",
+      "Socket.IO",
+      "Redis"
+    ]
+  },
+  {
     "title": "Bangkok Dorm Map",
     "slug": "dorm-map",
     "id": "dorm-map",
@@ -241,48 +283,6 @@
       "Drizzle ORM",
       "SQLite",
       "Vitest"
-    ]
-  },
-  {
-    "title": "Portal-Mor — community for making friends",
-    "slug": "portal-mor",
-    "id": "portal-mor",
-    "year": "2024–2026",
-    "role": "Solo — product, full stack",
-    "tags": [
-      "Social",
-      "Web app"
-    ],
-    "short": "An online community for meeting new friends, with profiles you can decorate, group spaces, chat and stories.",
-    "summary": "A social platform where people find friends with shared interests. Members build a profile page they can decorate freely, join small groups, chat, and read and write stories.",
-    "images": [
-      "/assets/home page.png",
-      "/assets/write new post.png",
-      "/assets/post reader.png",
-      "/assets/board page.png",
-      "/assets/world 1.png",
-      "/assets/chat page.png",
-      "/assets/shop.png",
-      "/assets/profile edited.png"
-    ],
-    "overview": "Big social networks all look the same and are hard to make friends on. Portal-Mor brings back the feel of early social sites: a profile you can make your own, small groups with their own pages and chat rooms, and a 'campfire' that shows who is reading the same category so you can wave or start a chat.",
-    "features": [
-      "Decoratable profiles (GIFs, stickers, music, cursors, drag-and-drop layout)",
-      "Groups with their own page and group chat",
-      "Real-time chat and notifications",
-      "Stories with paid chapters, tips and writer payouts",
-      "Admin back office: roles, finance, moderation and audit history"
-    ],
-    "architecture": "Next.js (App Router) with Tailwind and shadcn on the front end. Express + TypeScript backend with Prisma on MySQL, Socket.IO for chat and notifications, Redis for cache, rate limits and queues. Images and media on Cloudinary. Over 50 integration tests on the backend, documentation with requirement ids and decision records.",
-    "stack": [
-      "TypeScript",
-      "Next.js",
-      "Tailwind CSS",
-      "Express",
-      "Prisma",
-      "MySQL",
-      "Socket.IO",
-      "Redis"
     ]
   },
   {
