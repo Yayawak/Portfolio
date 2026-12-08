@@ -449,7 +449,7 @@
     ]
   },
   {
-    "title": "Dormitary Management Platform",
+    "title": "PromptYouu - Dormitary Management Platform",
     "slug": "dormitary-management",
     "year": "2026",
     "role": "Solo -- design, fullstack, backend, admin",
@@ -457,6 +457,8 @@
       "Platform",
       "Multi-tenants"
     ],
+    "short": "An AI-first, multi-tenant SaaS that lets Thai dormitory owners run daily operations (leads, billing, tenants, maintenance) through AI agents on top of a lightweight property-management system.",
+    "summary": "Dormitory and apartment operators in Thailand run their buildings through LINE chats, Facebook messages, paper slips and spreadsheets. Existing tools such as FlowRent and Hordee are generic \"dormitory management systems.\" PromptYouu takes a different position: it is an AI manager for dormitories. A small PMS sits underneath, but the agents do the work.",
     "images": [
       "/assets/ll-propeties.png",
       "/assets/guest-home.png",
@@ -465,6 +467,54 @@
       "/assets/ll-upgrade-plan.png",
       "/assets/tenant-home.png",
       "/assets/admin-dashboard.png"
+    ],
+    "overview": "PromptYouu serves single-dorm owners, apartment operators with 20–500 rooms, and property management companies. Landlords and staff get a dashboard, and tenants get a self-service portal. The AI agents handle receptionist, billing, debt-collection and maintenance work, and they connect to customers through LINE Official Account.\n\nThe product is Thai-only by design: Thai copy, THB currency, PromptPay QR and LINE as the main channel. It is also multi-tenant, so many organizations share one database and cannot see each other's data. Revenue comes from subscriptions and paid add-on modules, with no setup fee.",
+    "features": [
+      "AI Receptionist: answers FAQs, recommends rooms, captures leads, schedules visits and hands off to a human when needed.",
+      "Lead CRM: a daily-operations dashboard that turns inbound chats into tracked leads.",
+      "Buildings, rooms and tenants: manages properties, room types, contracts, leases and tenant records.",
+      "Billing: generates invoices, utility bills and late fees, and collects rent by PromptPay QR.",
+      "Tenant portal: lets residents view bills, submit maintenance requests and use add-on modules.",
+      "Add-on modules: nine paid modules that landlords switch on per organization, with the tenant side gated the same way.",
+      "Self-serve plan upgrades: landlords pay by card or PromptPay (Omise) to change plans, with a full plan-history ledger.",
+      "Platform admin console: an internal tool for managing organizations, plans, settings, suspension and support impersonation.",
+      "Notifications: web push and transactional email (Resend), plus LINE messages.",
+      "Trial mode: a demo flow with rate limiting and phone capture to filter bots."
+    ],
+    "architecture": "Foundation: a single Postgres database on Supabase. Every table carries organization_id, and row-level security (RLS) policies built on is_member_of() enforce tenant isolation at the database layer, not only in app code. The pattern was adapted from the open-source MultiTenantKit.\nApp layer: Next.js App Router with route groups for dashboard (staff), portal (tenant) and public (marketing and lead capture). Code is organized by business domain (leads, billing, tenants, plans and so on), each with its own queries, actions and components.\nAI layer: one ai_flow_tasks row per AI invocation, adapted from Open Condo's async-AI lifecycle. Each assistant is its own LangGraph graph, runs in Trigger.dev, is rate-limited per organization through Upstash Redis, and streams to the client over Supabase Realtime.\nGuardrails: AI writes go through the service-role client and are always scoped explicitly by organization_id. RAG retrieval is filtered by organization, so a prompt injection cannot reach another tenant's knowledge base.\nObservability: an error_log table plus a logError() helper on every mutation error branch, with Next.js's onRequestError as a safety net.\nDesign system: a retro palette, typography and border language defined once, with all UI required to be responsive.\nProcess: a phase-by-phase checklist and a project memory doc kept as the source of truth.",
+    "challenges": [
+      "The hardest part was trustworthy tenant isolation, especially around AI.",
+      "RLS details: .insert().select() needs the SELECT policy to pass on the returned row too. A new organization's creator was not yet a member, which caused \"new row violates row-level security policy\" errors that took log analysis to diagnose.",
+      "AI bypassing RLS: AI workers use the service-role client, which skips RLS. Isolation there has to be enforced by hand with explicit scoping and filtered retrieval, so one bad prompt cannot cross tenants.",
+      "Security hardening: a full OWASP audit found critical issues: tenant-readable LINE credentials, an unprotected trial endpoint and open redirects. These were fixed with migrations, rate limiting, same-origin checks and redirect validation."
+    ],
+    "process": [
+      "Analyse the business and competitors, then define the \"AI Manager\" positioning and MVP scope.",
+      "Inspect three open-source reference projects and decide what to port (tenancy and RLS, the AI task lifecycle) and what to skip.",
+      "Design the multi-tenant schema with RLS in the same migration as every new table.",
+      "Build the core: auth, buildings and rooms, tenants, leads, billing.",
+      "Add the AI layer: ai_flow_tasks, LangGraph agents, Trigger.dev jobs, LINE integration.",
+      "Build the tenant portal and add-on modules, always staff and tenant sides together.",
+      "Add monetization: Omise checkout, plan ledger, self-serve upgrades.",
+      "Build the internal platform admin console.",
+      "Run a security audit, fix critical and high findings, and add CI (typecheck, build, unit and e2e tests).",
+      "Iterate on a client UX backlog and track everything phase by phase."
+    ],
+    "lessons": [
+      "Enforce isolation in the database. App-level checks alone are not enough for multi-tenant data.",
+      "Treat AI as a scoped identity, never as a raw user session. Every AI write needs an audit trail and an explicit tenant scope.",
+      "Decide early what not to build. Skipping i18n and a custom role matrix kept the scope honest.",
+      "Log every mutation error. A persistent error_log beats relying on 24-hour platform logs.",
+      "Written decisions are project memory. Keeping the docs current, with phase checklists and dated decision logs, made long-running work easier to resume.",
+      "Security audits pay off before the first paying customer, not after."
+    ],
+    "stack": [
+      "Frontend: Next.js (App Router), React, TypeScript, TailwindCSS, shadcn/ui",
+      "Backend and data: Supabase (Auth, Postgres with RLS, Storage, Realtime)",
+      "AI: OpenAI, Vercel AI SDK, LangGraph",
+      "Background jobs and rate limiting: Trigger.dev, Upstash Redis",
+      "Integrations: LINE Messaging API, Omise (card and PromptPay), Resend (email)",
+      "Testing and CI/CD: Vitest, Playwright, GitHub Actions, Vercel"
     ]
   }
 ]
