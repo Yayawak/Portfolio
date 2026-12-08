@@ -447,5 +447,24 @@
       "Nginx",
       "Linux"
     ]
+  },
+  {
+    "title": "Dormitary Management Platform",
+    "slug": "dormitary-management",
+    "year": "2026",
+    "role": "Solo -- design, fullstack, backend, admin",
+    "tags": [
+      "Platform",
+      "Multi-tenants"
+    ],
+    "images": [
+      "/assets/ll-propeties.png",
+      "/assets/guest-home.png",
+      "/assets/ll-rooms.png",
+      "/assets/ll-invoice.png",
+      "/assets/ll-upgrade-plan.png",
+      "/assets/tenant-home.png",
+      "/assets/admin-dashboard.png"
+    ]
   }
 ]
